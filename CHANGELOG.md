@@ -5,13 +5,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
+
+
+## [0.7.0] - 2026-12-04
 ### Added
   * Multiple cool badges
 
 ### Changed
-  * Require `httprest` 0.5 (`>=0.5,<0.6`) instead of 0.3. The requests sent to the API are the same as before. **Warning**: backward-incompatible change if you use your own HTTP client: `HTTPClient._request` now also takes `data` and `timeout`, see the [httprest changelog](https://github.com/litteratum/httprest/blob/master/CHANGELOG.md)
-  * The JSON body is passed to `httprest` by keyword. Since `httprest` 0.4 the third positional argument of `API._request` is `data`, so the body would be sent as `application/x-www-form-urlencoded`
-  * `BaseRequest.endpoint` no longer ends with a slash (`payment/init` instead of `payment/init/`). `httprest` 0.5 keeps the trailing slash of an endpoint, so the requests would go to `.../payment/init/`
+  * `httprest` 0.5 is now required (`>=0.5,<0.6`, was `>=0.3,<0.4`). The requests sent to the API are the same as before. **Warning**: backward-incompatible change if you use `httprest` directly: a custom HTTP client must accept `data` and `timeout` in `_request`, `FakeHTTPClient` no longer records `None` values in its history, `HTTPResponse._headers` is now `headers` and `Timeout` is immutable. See the [httprest changelog](https://github.com/litteratum/httprest/blob/master/CHANGELOG.md) (0.4.0 - 0.5.0) for the full list
+  * With the default HTTP client a connect timeout is now raised as `HTTPConnectTimeoutError` (was a plain `HTTPRequestError`) and a read timeout as `HTTPReadTimeoutError`. Both are subclasses of `HTTPTimeoutError`, so a connect timeout is now caught by `except HTTPTimeoutError`
+  * `BaseRequest.endpoint` no longer ends with a slash (`payment/init` instead of `payment/init/`): `httprest` 0.5 keeps the trailing slash of an endpoint, so the requests would go to `.../payment/init/`. **Warning**: relevant only if you use the request classes directly
 
 ### Removed
   * Support for Python 3.9 and 3.10: `httprest` 0.5 requires Python 3.11+. **Warning**: backward-incompatible change

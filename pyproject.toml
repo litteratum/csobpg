@@ -1,6 +1,6 @@
 [project]
 name = "csobpg"
-version = "0.6.1"
+version = "0.7.0"
 description = "Library for communication with ČSOB API"
 authors = [{ name = "Andrii Nechaiev", email = "andrewnech@gmail.com" }]
 license = "MIT"
@@ -103,7 +103,7 @@ ignore = [
 ]
 
 [tool.bumpversion]
-current_version = "0.6.1"
+current_version = "0.7.0"
 tag = true
 push_tag = false
 tag_name = "v.{new_version}"

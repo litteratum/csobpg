@@ -51,7 +51,7 @@ class BaseRequest(_s.SignedModel, ABC):
     ) -> None:
         self.merchant_id = merchant_id
         self.private_key = private_key
-        self.endpoint = endpoint.strip("/") + "/"
+        self.endpoint = endpoint.strip("/")
         self.dttm = get_dttm()
 
     def _sign(self) -> str:

@@ -548,7 +548,7 @@ class APIClient(API):
         endpoint: str,
         json: dict | None = None,
     ) -> dict:
-        http_response = self._request(method, endpoint, json)
+        http_response = self._request(method, endpoint, json=json)
         body = self._extract_response_json(http_response)
 
         if http_response.status_code != _h.HTTPStatus.OK:

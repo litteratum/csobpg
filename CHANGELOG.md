@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
   * Multiple cool badges
 
+### Changed
+  * Require `httprest` 0.5 (`>=0.5,<0.6`) instead of 0.3. The requests sent to the API are the same as before. **Warning**: backward-incompatible change if you use your own HTTP client: `HTTPClient._request` now also takes `data` and `timeout`, see the [httprest changelog](https://github.com/litteratum/httprest/blob/master/CHANGELOG.md)
+  * The JSON body is passed to `httprest` by keyword. Since `httprest` 0.4 the third positional argument of `API._request` is `data`, so the body would be sent as `application/x-www-form-urlencoded`
+  * `BaseRequest.endpoint` no longer ends with a slash (`payment/init` instead of `payment/init/`). `httprest` 0.5 keeps the trailing slash of an endpoint, so the requests would go to `.../payment/init/`
+
+### Removed
+  * Support for Python 3.9 and 3.10: `httprest` 0.5 requires Python 3.11+. **Warning**: backward-incompatible change
+
 
 ## [0.6.1] - 2026-08-26
 ### Added

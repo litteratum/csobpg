@@ -113,7 +113,6 @@ def test_init_payment():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "headers": None,
             "json": {
                 "cart": [{"amount": 1000, "name": "Payment", "quantity": 1}],
                 "closePayment": True,
@@ -138,7 +137,6 @@ def test_init_payment():
                 "totalAmount": 1000,
                 "ttlSec": 600,
             },
-            "cert": None,
             "method": "post",
             "url": f"{comps.base_url}/payment/init",
         },
@@ -180,8 +178,6 @@ def test_get_payment_status():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "headers": None,
-            "json": None,
             "method": "get",
             "url": (
                 f"{comps.base_url}/payment/status/mid/oid/19551112000000/qOvsS"
@@ -192,7 +188,6 @@ def test_get_payment_status():
                 "Ef%2BwJPEDUiDQNvrVVRjgi1IwT1CrWsRAMp%2Bmn9Dfck4%2BrjVCB9ZpiE3"
                 "%2B11UPPxFEchcgYYBzOQ3ZJnFY8hpNuCt7gqJ2VE%2FagxmRQ%3D%3D"
             ),
-            "cert": None,
         },
     ]
 
@@ -232,7 +227,6 @@ def test_reverse_payment():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "headers": None,
             "json": {
                 "dttm": "19551112000000",
                 "merchantId": comps.api.merchant_id,
@@ -249,7 +243,6 @@ def test_reverse_payment():
             },
             "method": "put",
             "url": f"{comps.base_url}/payment/reverse",
-            "cert": None,
         },
     ]
 
@@ -289,7 +282,6 @@ def test_close_payment():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "headers": None,
             "json": {
                 "dttm": "19551112000000",
                 "merchantId": comps.api.merchant_id,
@@ -307,7 +299,6 @@ def test_close_payment():
             },
             "method": "put",
             "url": f"{comps.base_url}/payment/close",
-            "cert": None,
         },
     ]
 
@@ -347,7 +338,6 @@ def test_refund_payment():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "headers": None,
             "json": {
                 "amount": 1010,
                 "dttm": "19551112000000",
@@ -365,7 +355,6 @@ def test_refund_payment():
             },
             "method": "put",
             "url": f"{comps.base_url}/payment/refund",
-            "cert": None,
         },
     ]
 
@@ -760,7 +749,6 @@ def test_echo():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "headers": None,
             "json": {
                 "dttm": "19551112000000",
                 "merchantId": comps.api.merchant_id,
@@ -776,7 +764,6 @@ def test_echo():
             },
             "method": "post",
             "url": f"{comps.base_url}/echo",
-            "cert": None,
         },
     ]
 
@@ -998,7 +985,6 @@ class TestOneClickInitPayment:
         assert comps.http_client.history == [
             {
                 "_method": "_request",
-                "headers": None,
                 "json": {
                     "clientInitiated": True,
                     "clientIp": "127.0.0.1",
@@ -1023,7 +1009,6 @@ class TestOneClickInitPayment:
                 },
                 "method": "post",
                 "url": f"{comps.base_url}/oneclick/init",
-                "cert": None,
             },
         ]
 
@@ -1063,7 +1048,6 @@ def test_oneclick_process():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "headers": None,
             "json": {
                 "dttm": "19551112000000",
                 "merchantId": comps.api.merchant_id,
@@ -1080,7 +1064,6 @@ def test_oneclick_process():
             },
             "method": "post",
             "url": f"{comps.base_url}/oneclick/process",
-            "cert": None,
         },
     ]
 
@@ -1113,7 +1096,6 @@ def test_oneclick_echo():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "headers": None,
             "json": {
                 "dttm": "19551112000000",
                 "merchantId": comps.api.merchant_id,
@@ -1130,7 +1112,6 @@ def test_oneclick_echo():
             },
             "method": "post",
             "url": f"{comps.base_url}/oneclick/echo",
-            "cert": None,
         },
     ]
 
@@ -1187,8 +1168,6 @@ def test_googlepay_echo():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "cert": None,
-            "headers": None,
             "json": {
                 "dttm": "19551112000000",
                 "merchantId": "mid",
@@ -1249,8 +1228,6 @@ def test_googlepay_init():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "cert": None,
-            "headers": None,
             "json": {
                 "clientIp": "127.0.0.1",
                 "currency": "CZK",
@@ -1320,8 +1297,6 @@ def test_googlepay_process():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "cert": None,
-            "headers": None,
             "json": {
                 "dttm": "19551112000000",
                 "fingerprint": {
@@ -1408,8 +1383,6 @@ def test_applepay_echo():
             },
             "method": "post",
             "url": f"{comps.base_url}/applepay/echo",
-            "cert": None,
-            "headers": None,
         },
     ]
 
@@ -1455,8 +1428,6 @@ def test_applepay_init():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "cert": None,
-            "headers": None,
             "json": {
                 "clientIp": "127.0.0.1",
                 "currency": "CZK",
@@ -1526,8 +1497,6 @@ def test_applepay_process():
     assert comps.http_client.history == [
         {
             "_method": "_request",
-            "cert": None,
-            "headers": None,
             "json": {
                 "dttm": "19551112000000",
                 "fingerprint": {

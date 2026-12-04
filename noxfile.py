@@ -24,7 +24,7 @@ VERSION_PARTS = ("major", "minor", "patch")
 
 
 @session(
-    python=["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"],
+    python=["3.11", "3.12", "3.13", "3.14"],
     uv_groups=["test"],
     allow_parallel=True,
 )

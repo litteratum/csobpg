@@ -84,7 +84,9 @@ class SignedModel(ABC):
 
 def sign(text: bytes, key: str) -> str:
     """Sign the text with the given key."""
-    _LOGGER.debug('Signing "%s"', text)
+    # NOTE: the text itself must not be logged. It is a whole request, with
+    # the customer's name, e-mail, phones and addresses
+    _LOGGER.debug("Signing %s bytes", len(text))
     key = RSA.importKey(key)
     hasher = SHA256.new(text)
     signer = PKCS1_v1_5.new(key)

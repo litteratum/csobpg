@@ -5,6 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
+### Changed
+  * `APIClient` logs at `DEBUG` instead of `INFO`, with the `csobpg.v19.api` logger (was `APIClient(merchant_id='...')`). The merchant ID moved into the text of each line
+
+### Fixed
+  * The customer's personal data is not logged anymore: `str(CustomerData)` does not render the customer's fields, and the signed text is not printed at `DEBUG`
 
 
 ## [0.7.0] - 2026-12-04

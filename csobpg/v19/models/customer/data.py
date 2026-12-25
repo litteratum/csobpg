@@ -70,7 +70,6 @@ class CustomerData(_s.SignedModel):
         )
 
     def __str__(self) -> str:
-        return (
-            f"{self.__class__.__name__}(name='{self.name}', "
-            f"email='{self.email}', mobile_phone={self.mobile_phone})"
-        )
+        # NOTE: no fields here. They are personal data, and the string ends
+        # up in logs
+        return self.__class__.__name__

@@ -31,3 +31,26 @@ def test_empty_account_and_login_are_not_signed():
 def test_empty_is_not_signed():
     """Test an all-unset customer contributing nothing."""
     assert _customer.CustomerData().to_sign_text() == ""
+
+
+def test_str_does_not_render_personal_data():
+    """Test str of a customer holding none of its personal data."""
+    personal_data = (
+        "Customer Name",
+        "customer@example.com",
+        "111111111",
+        "222222222",
+        "333333333",
+    )
+    customer = _customer.CustomerData(
+        name="Customer Name",
+        email="customer@example.com",
+        home_phone=_customer.PhoneNumber("+420", "111111111"),
+        work_phone=_customer.PhoneNumber("+420", "222222222"),
+        mobile_phone=_customer.PhoneNumber("+420", "333333333"),
+    )
+
+    text = str(customer)
+
+    for value in personal_data:
+        assert value not in text

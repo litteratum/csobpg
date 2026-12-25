@@ -31,6 +31,8 @@ if TYPE_CHECKING:
     from csobpg.v19.models.fingerprint import Fingerprint
     from csobpg.v19.models.order import OrderData
 
+_LOGGER = logging.getLogger(__name__)
+
 
 class APIClient(API):
     """API client."""
@@ -56,8 +58,6 @@ class APIClient(API):
         else:
             self.public_key = public_key
 
-        self._log = logging.getLogger(str(self))
-
     def init_payment(
         self,
         order_no: str,
@@ -78,12 +78,13 @@ class APIClient(API):
         page_appearance: WebPageAppearanceConfig | None = None,
     ) -> _response.PaymentInitResponse:
         """Init payment."""
-        self._log.info(
-            'Initializing payment: order_no="%s", total_amount=%s, '
-            'return_url="%s", return_method=%s, payment_operation=%s, '
-            "payment_method=%s, currency=%s, close_payment=%s, ttl_sec=%s, "
-            "cart=%s, customer=%s, order=%s, customer_id=%s, "
+        _LOGGER.debug(
+            'Initializing payment (merchant_id=%s): order_no="%s", '
+            'total_amount=%s, return_url="%s", return_method=%s, '
+            "payment_operation=%s, payment_method=%s, currency=%s, "
+            "close_payment=%s, ttl_sec=%s, cart=%s, order=%s, "
             "payment_expiry=%s",
+            self.merchant_id,
             order_no,
             total_amount,
             return_url,
@@ -94,9 +95,7 @@ class APIClient(API):
             close_payment,
             ttl_sec,
             cart,
-            customer,
             order,
-            customer_id,
             payment_expiry,
         )
         request = _request.PaymentInitRequest(
@@ -148,12 +147,13 @@ class APIClient(API):
         :param template_id: OneClick template ID. Corresponds to the payId
           initiated by a payment init with PaymentOperation.ONE_CLICK_PAYMENT
         """
-        self._log.info(
-            'Initializing OneClick payment using the "%s" template: '
-            'order_no="%s", total_amount=%s, return_url="%s", '
-            "return_method=%s, payment_method=%s, currency=%s, "
-            "close_payment=%s, ttl_sec=%s, customer=%s, order=%s, "
+        _LOGGER.debug(
+            "Initializing OneClick payment (merchant_id=%s): "
+            'template_id="%s", order_no="%s", total_amount=%s, '
+            'return_url="%s", return_method=%s, payment_method=%s, '
+            "currency=%s, close_payment=%s, ttl_sec=%s, order=%s, "
             "client_initiated=%s, sdk_used=%s",
+            self.merchant_id,
             template_id,
             order_no,
             total_amount,
@@ -163,7 +163,6 @@ class APIClient(API):
             currency,
             close_payment,
             ttl_sec,
-            customer,
             order,
             client_initiated,
             sdk_used,
@@ -200,8 +199,9 @@ class APIClient(API):
         fingerprint: Fingerprint | None = None,
     ) -> _response.OneClickPaymentProcessResponse:
         """Start OneClick payment processing."""
-        self._log.info(
-            "Starting OneClick payment processing for pay_id=%s",
+        _LOGGER.debug(
+            "Starting OneClick payment processing (merchant_id=%s): pay_id=%s",
+            self.merchant_id,
             pay_id,
         )
         request = _request.OneClickPaymentProcessRequest(
@@ -220,7 +220,11 @@ class APIClient(API):
         template_id: str,
     ) -> _response.OneClickEchoResponse:
         """Make an OneClick echo request."""
-        self._log.info('OneClick echo request for "%s"', template_id)
+        _LOGGER.debug(
+            'Making OneClick echo request (merchant_id=%s): template_id="%s"',
+            self.merchant_id,
+            template_id,
+        )
         request = _request.OneClickEchoRequest(
             self.merchant_id,
             str(self.private_key),
@@ -236,7 +240,11 @@ class APIClient(API):
         pay_id: str,
     ) -> _response.PaymentStatusResponse:
         """Request payment status information."""
-        self._log.info("Requesting payment status for pay_id=%s", pay_id)
+        _LOGGER.debug(
+            "Requesting payment status (merchant_id=%s): pay_id=%s",
+            self.merchant_id,
+            pay_id,
+        )
         request = _request.PaymentStatusRequest(
             self.merchant_id,
             str(self.private_key),
@@ -252,7 +260,11 @@ class APIClient(API):
 
         :param pay_id: payment ID
         """
-        self._log.info("Reversing payment for pay_id=%s", pay_id)
+        _LOGGER.debug(
+            "Reversing payment (merchant_id=%s): pay_id=%s",
+            self.merchant_id,
+            pay_id,
+        )
         request = _request.PaymentReverseRequest(
             self.merchant_id,
             str(self.private_key),
@@ -274,8 +286,9 @@ class APIClient(API):
           less or equal to the original amount and provided in hundredths of
           the base currency
         """
-        self._log.info(
-            "Closing payment for pay_id=%s, total_amount=%s",
+        _LOGGER.debug(
+            "Closing payment (merchant_id=%s): pay_id=%s, total_amount=%s",
+            self.merchant_id,
             pay_id,
             total_amount,
         )
@@ -302,8 +315,9 @@ class APIClient(API):
           original amount and provided in hundredths of the base currency.
           If not provided, the full amount will be refunded.
         """
-        self._log.info(
-            "Refunding payment for pay_id=%s, amount=%s",
+        _LOGGER.debug(
+            "Refunding payment (merchant_id=%s): pay_id=%s, amount=%s",
+            self.merchant_id,
             pay_id,
             amount,
         )
@@ -324,7 +338,11 @@ class APIClient(API):
         :param pay_id: pay_id obtained from `payment_init`
         :return: url to process payment
         """
-        self._log.info("Building payment URL for pay_id=%s", pay_id)
+        _LOGGER.debug(
+            "Building payment URL (merchant_id=%s): pay_id=%s",
+            self.merchant_id,
+            pay_id,
+        )
         return self._build_url(
             _request.PaymentProcessRequest(
                 self.merchant_id,
@@ -335,7 +353,7 @@ class APIClient(API):
 
     def echo(self) -> _response.EchoResponse:
         """Make an echo request."""
-        self._log.info("Making echo request")
+        _LOGGER.debug("Making echo request (merchant_id=%s)", self.merchant_id)
         request = _request.EchoRequest(self.merchant_id, str(self.private_key))
         return _response.EchoResponse.from_json(
             self._call_api("post", request.endpoint, request.to_json()),
@@ -347,7 +365,11 @@ class APIClient(API):
         datadict: dict,
     ) -> _response.PaymentProcessResponse:
         """Process gateway return."""
-        self._log.info("Processing gateway return %s", datadict)
+        _LOGGER.debug(
+            "Processing gateway return (merchant_id=%s): %s",
+            self.merchant_id,
+            datadict,
+        )
         data = {**datadict}
 
         self._validate_response_json(data)
@@ -360,7 +382,10 @@ class APIClient(API):
 
     def googlepay_echo(self) -> _response.GooglePayEchoResponse:
         """Make a Google Pay echo request."""
-        self._log.info("Making Google Pay echo request")
+        _LOGGER.debug(
+            "Making Google Pay echo request (merchant_id=%s)",
+            self.merchant_id,
+        )
         request = _request.GooglePayEchoRequest(
             self.merchant_id,
             str(self.private_key),
@@ -388,19 +413,19 @@ class APIClient(API):
         ttl_sec: int | None = None,
     ) -> _response.GooglePayPaymentInitResponse:
         """Init Google Pay payment."""
-        self._log.info(
-            "Initializing Google Pay payment: "
+        _LOGGER.debug(
+            "Initializing Google Pay payment (merchant_id=%s): "
             'order_no="%s", total_amount=%s, return_url="%s", '
             "return_method=%s, currency=%s, "
-            "close_payment=%s, customer=%s, order=%s, "
+            "close_payment=%s, order=%s, "
             "sdk_used=%s, language=%s, ttl_sec=%s",
+            self.merchant_id,
             order_no,
             total_amount,
             return_url,
             return_method,
             currency,
             close_payment,
-            customer,
             order,
             sdk_used,
             language,
@@ -435,8 +460,10 @@ class APIClient(API):
         fingerprint: Fingerprint,
     ) -> _response.GooglePayPaymentProcessResponse:
         """Start Google Pay payment processing."""
-        self._log.info(
-            "Starting Google Pay payment processing for pay_id=%s",
+        _LOGGER.debug(
+            "Starting Google Pay payment processing (merchant_id=%s): "
+            "pay_id=%s",
+            self.merchant_id,
             pay_id,
         )
         request = _request.GooglePayPaymentProcessRequest(
@@ -452,7 +479,10 @@ class APIClient(API):
 
     def applepay_echo(self) -> _response.ApplePayEchoResponse:
         """Make Apple Pay echo request."""
-        self._log.info("Making Apple Pay echo request")
+        _LOGGER.debug(
+            "Making Apple Pay echo request (merchant_id=%s)",
+            self.merchant_id,
+        )
         request = _request.ApplePayEchoRequest(
             self.merchant_id,
             str(self.private_key),
@@ -480,19 +510,19 @@ class APIClient(API):
         ttl_sec: int | None = None,
     ) -> _response.ApplePayPaymentInitResponse:
         """Init Apple Pay payment."""
-        self._log.info(
-            "Initializing Apple Pay payment: "
+        _LOGGER.debug(
+            "Initializing Apple Pay payment (merchant_id=%s): "
             'order_no="%s", total_amount=%s, return_url="%s", '
             "return_method=%s, currency=%s, "
-            "close_payment=%s, customer=%s, order=%s, "
+            "close_payment=%s, order=%s, "
             "sdk_used=%s, language=%s, ttl_sec=%s",
+            self.merchant_id,
             order_no,
             total_amount,
             return_url,
             return_method,
             currency,
             close_payment,
-            customer,
             order,
             sdk_used,
             language,
@@ -527,8 +557,10 @@ class APIClient(API):
         fingerprint: Fingerprint,
     ) -> _response.ApplePayPaymentProcessResponse:
         """Start Apple Pay payment processing."""
-        self._log.info(
-            "Starting Apple Pay payment processing for pay_id=%s",
+        _LOGGER.debug(
+            "Starting Apple Pay payment processing (merchant_id=%s): "
+            "pay_id=%s",
+            self.merchant_id,
             pay_id,
         )
         request = _request.ApplePayPaymentProcessRequest(
